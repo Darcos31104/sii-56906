@@ -1,11 +1,13 @@
-// Mundo.h: interface for the CMundo class.
+// MundoServidor.h: interface for the CMundoServidor class.
 //
 //////////////////////////////////////////////////////////////////////
 
-#if !defined(AFX_MUNDO_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)
-#define AFX_MUNDO_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_
+#if !defined(AFX_MUNDOSERVIDOR_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)
+#define AFX_MUNDOSERVIDOR_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_
 
 #include <vector>
+#include <pthread.h>
+#include <mutex>
 #include "Plano.h"
 
 #if _MSC_VER > 1000
@@ -16,12 +18,12 @@
 #include "Raqueta.h"
 #include "DatosMemCompartida.h"
 
-class CMundo  
+class CMundoServidor  
 {
 public:
 	void Init();
-	CMundo();
-	virtual ~CMundo();	
+	CMundoServidor();
+	virtual ~CMundoServidor();	
 	
 	void InitGL();	
 	void OnKeyboardDown(unsigned char key, int x, int y);
@@ -38,7 +40,13 @@ public:
 	int puntos1;
 	int puntos2;
 	int fd;
-	DatosMemCompartida* datos;
+	int fdCoord;
+	int fdTeclas;
+	
+	pthread_t thid1;
+        std::mutex mutexJuego;
+
+        void RecibeComandosJugador();
 };
 
-#endif // !defined(AFX_MUNDO_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)
+#endif // !defined(AFX_MUNDOSERVIDOR_H__9510340A_3D75_485F_93DC_302A43B8039A__INCLUDED_)
